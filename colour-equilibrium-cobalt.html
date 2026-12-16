@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Colour Detective: Equilibrium (Cobalt Chloride)</title>
+<meta name="claude:search" content="Narrated animated chemistry lesson on reversible reactions and dynamic equilibrium using the pink and blue cobalt chloride colour change. Shows heating, cooling, adding chloride ions and adding water with a test tube and a zoomed ion view, then a printable worksheet with solutions. Le Chatelier practice for IGCSE.">
+<style>
+:root{--ink:#0e1a3a;--ink2:#172a57;--gold:#ffd84d;--teal:#19d3c5;--acid:#ff6b5e;--pg:#e7ebf5;--tx:#111;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#0e1a3a;--tx:#eaf0ff;color-scheme:dark}}
+:root[data-theme="dark"]{--pg:#0e1a3a;--tx:#eaf0ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--tx);font:18px/1.5 "Trebuchet MS","Segoe UI",sans-serif}
+#credit{background:#0a1330;color:var(--gold);text-align:center;padding:8px;font-size:1.3rem;font-weight:700;border-bottom:3px solid var(--teal)}
+header{padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#0a1330;color:#fff;border-bottom:3px solid var(--gold)}
+h1{font-size:1.2rem;margin:0 auto 0 0;color:var(--gold)}
+button,select{font:inherit;font-weight:700;border:3px solid #fff;border-radius:12px;background:var(--ink2);color:#fff;padding:5px 12px;cursor:pointer}
+button:hover,button.on{background:var(--gold);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header input{font:inherit;padding:4px 8px;border-radius:10px;border:3px solid #fff;background:#fff;color:var(--ink)}
+#nameBar{flex-basis:100%;font-size:1.5rem;font-weight:700;color:var(--gold);text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px;background:#0c1838;font-size:.85rem}
+.chip{border:2px solid #fff;border-radius:20px;padding:1px 10px;font-weight:700;color:var(--ink)}
+main{max-width:1000px;margin:auto;padding:14px}
+.board{background:var(--ink2);border:4px solid #fff;border-radius:20px;padding:12px}
+.board svg{width:100%;height:auto;display:block}
+.sub{margin:10px 0;padding:10px 14px;background:#000a;color:#eaf0ff;border-left:6px solid var(--teal);border-radius:8px;min-height:7em}
+.sub b{color:var(--gold);font-size:1.15rem}
+.take{color:var(--gold);font-weight:700;margin-top:6px}
+.bar{height:12px;background:#0a1330;border-radius:8px;border:2px solid #fff;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .5s}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dp{animation:fall .9s infinite ease-in}
+@keyframes fall{0%{transform:translateY(0);opacity:1}85%{opacity:1}100%{transform:translateY(108px);opacity:0}}
+.st{animation:rise 2s infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}30%{opacity:.8}100%{transform:translateY(-26px);opacity:0}}
+.ic{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.ring{animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.dp,.st,.ic,.ring{animation:none}}
+#ws{display:none;background:#fff;color:#111;max-width:794px;margin:auto;padding:18px;font-size:15px}
+body.ws #lesson,body.ws .legend{display:none}body.ws #ws{display:block}
+#ws h2{color:var(--ink);border-bottom:4px solid var(--teal);padding-bottom:3px}
+#ws table{border-collapse:collapse;width:100%}#ws td,#ws th{border:2px solid #556;padding:5px 8px;text-align:left}
+.q{border:2px solid #bcc6e6;border-radius:10px;padding:8px 12px;margin:10px 0;break-inside:avoid}
+.mk{font-weight:700;color:#555}
+.sol{display:none;margin-top:6px;padding:8px;background:#effaf2;border-left:6px solid #5be08a}
+body.showsol .sol{display:block}body.showsol td.sol{display:table-cell}td.sol{display:none}
+@media print{@page{size:A4;margin:12mm}body{background:#fff}#credit,header,.legend,#lesson,.noprint{display:none!important}#ws{display:block!important;padding:0;font-size:12px}}
+</style></head><body>
+<div id="credit">Designed by Aasia Khawar</div>
+<header><h1>Colour Detective: Equilibrium</h1>
+<label>Your name: <input id="nm" placeholder="Type your name here" maxlength="40"></label>
+<div id="nameBar">Chemistry lesson for <b class="nmv">…</b></div>
+<button id="mL" class="on">Animated lesson</button><button id="mW">Printable worksheet</button></header>
+<div class="legend" aria-label="Colour legend">
+<span class="chip" style="background:#ee7fa6">Pink: [Co(H₂O)₆]²⁺</span><span class="chip" style="background:#2f63e0;color:#fff">Blue: [CoCl₄]²⁻</span>
+<span class="chip" style="background:#ffb27a">Hot bath</span><span class="chip" style="background:#bfe6ff">Ice bath</span>
+<span class="chip" style="background:#5be08a">Cl⁻ ions</span><span class="chip" style="background:#9ad8ff">Water</span></div>
+
+<main id="lesson">
+<div class="board"><svg id="sc" viewBox="0 0 760 450" role="img" aria-label="A test tube of cobalt chloride solution beside a zoomed view of its pink and blue ions">
+<defs><clipPath id="tc"><path d="M120 110V300a40 40 0 0 0 80 0V110z"/></clipPath>
+<marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#fff"/></marker></defs>
+<text x="380" y="26" text-anchor="middle" font-size="21" fill="#fff"><tspan fill="#ff9fc0">[Co(H₂O)₆]²⁺</tspan> + 4Cl⁻ ⇌ <tspan fill="#7aa2ff">[CoCl₄]²⁻</tspan> + 6H₂O</text>
+<text id="msg" x="380" y="48" text-anchor="middle" font-size="15" fill="#ffd84d"></text>
+<g transform="translate(0,40)">
+ <rect id="liq" x="110" y="190" width="100" height="200" clip-path="url(#tc)" style="transition:y 1.2s"/>
+ <path d="M120 110V300a40 40 0 0 0 80 0V110" fill="none" stroke="#fff" stroke-width="4"/>
+ <rect id="bath" x="70" y="250" width="180" height="130" rx="12" fill="#cfe9ff" fill-opacity=".5" stroke="#fff" stroke-width="3" style="transition:fill 1.2s"/>
+ <g id="ice" display="none" fill="#e8f6ff" fill-opacity=".9"><rect class="ic" x="85" y="262" width="30" height="26" rx="4"/><rect class="ic" x="130" y="320" width="28" height="26" rx="4" style="animation-delay:.5s"/><rect class="ic" x="205" y="268" width="30" height="26" rx="4" style="animation-delay:1s"/><rect class="ic" x="188" y="330" width="28" height="26" rx="4" style="animation-delay:1.5s"/></g>
+ <g id="steam" display="none" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path class="st" d="M100 246c-8-12 8-20 0-32"/><path class="st" d="M160 246c-8-12 8-20 0-32" style="animation-delay:.6s"/><path class="st" d="M220 246c-8-12 8-20 0-32" style="animation-delay:1.2s"/></g>
+ <text id="bl" x="160" y="402" text-anchor="middle" font-size="14" fill="#fff"></text>
+ <g id="dr" opacity="0" style="transition:opacity .4s"><rect x="150" y="6" width="20" height="46" rx="6" fill="#d5d9e3"/><path d="M154 52h12l-3 16h-6z" fill="#d5d9e3"/>
+  <circle class="dp" cx="160" cy="76" r="5"/><circle class="dp" cx="160" cy="76" r="5" style="animation-delay:.3s"/><circle class="dp" cx="160" cy="76" r="5" style="animation-delay:.6s"/>
+  <text id="drl" x="182" y="34" font-size="14" fill="#fff"></text></g>
+ <path d="M202 130L420 96M202 340L420 330" stroke="#fff" stroke-dasharray="5 5" opacity=".6"/>
+ <circle cx="540" cy="222" r="136" fill="#0b1736" stroke="#fff" stroke-width="3"/>
+ <text x="540" y="78" text-anchor="middle" font-size="15" fill="#cfe0ff">zoom in: the ions</text>
+ <g id="fr"></g><g id="io"></g>
+ <text id="cnt" x="540" y="378" text-anchor="middle" font-size="16" fill="#fff"></text>
+ <text x="420" y="397" font-size="13" fill="#9ad8ff">forward →</text><line id="af" x1="500" y1="393" x2="680" y2="393" stroke="#7aa2ff" marker-end="url(#ah)"/>
+ <text x="420" y="417" font-size="13" fill="#ffb3cc">reverse ←</text><line id="ab" x1="680" y1="413" x2="500" y2="413" stroke="#ff9fc0" marker-end="url(#ah)"/>
+</g></svg></div>
+<div class="sub" id="sub" aria-live="polite"></div>
+<div class="bar"><i id="prog"></i></div>
+<div class="ctl"><button id="bPrev">⏮ Previous</button><button id="bPlay">▶ Play</button><button id="bPause">⏸ Pause</button><button id="bRe">↺ Replay</button><button id="bNext">Next ⏭</button>
+<label>Speed <input id="spd" type="range" min="0.6" max="1.6" step="0.1" value="1"></label><button id="bMute">🔊 Mute</button><span id="cn"></span></div>
+</main>
+<section id="ws"></section>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg",CX=540,CY=222,R=136,N=16;
+const PK=[238,127,166],BL=[47,99,224],mixc=t=>"rgb("+PK.map((a,i)=>Math.round(a+(BL[i]-a)*t)).join(",")+")";
+/* ---------- scene ---------- */
+const IO=$("#io"),FR=$("#fr"),ions=[],fc=[],fw=[];let target=.5,cur=.5,bf=0,bb=0,still=matchMedia("(prefers-reduced-motion:reduce)").matches,lastTick=0;
+for(let i=0;i<N;i++){const g=document.createElementNS(NS,"g");
+ g.innerHTML='<circle r="11" stroke="#fff" stroke-width="1.5"/><g>'+[0,1,2,3,4,5].map(k=>`<circle cx="${(Math.cos(k*1.047)*7).toFixed(1)}" cy="${(Math.sin(k*1.047)*7).toFixed(1)}" r="2.6" fill="#fff"/>`).join("")+'</g><g>'+[0,1,2,3].map(k=>`<circle cx="${(Math.cos(k*1.571+.8)*7).toFixed(1)}" cy="${(Math.sin(k*1.571+.8)*7).toFixed(1)}" r="3" fill="#5be08a"/>`).join("")+'</g>';
+ IO.append(g);const a=Math.random()*6.28,d=Math.random()*105;
+ const o={g,c:g.children[0],w:g.children[1],k:g.children[2],x:CX+Math.cos(a)*d,y:CY+Math.sin(a)*d,vx:(Math.random()-.5)*2.2,vy:(Math.random()-.5)*2.2,r:14,pop:0,b:0};
+ ions.push(o);setIon(o,i%2)}
+function setIon(o,b){o.b=b;o.c.setAttribute("fill",b?"#2f63e0":"#ee7fa6");o.w.style.display=b?"none":"";o.k.style.display=b?"":"none";o.pop=1}
+function adjust(arr,n,col,r){while(arr.length<n){const e=document.createElementNS(NS,"circle");e.setAttribute("r",r);e.setAttribute("fill",col);e.style.cssText="opacity:0;transition:opacity .6s";FR.append(e);
+ const a=Math.random()*6.28,d=Math.random()*105;arr.push({e,x:CX+Math.cos(a)*d,y:CY+Math.sin(a)*d,vx:(Math.random()-.5)*2.6,vy:(Math.random()-.5)*2.6,r:7});requestAnimationFrame(()=>e.style.opacity=.9)}
+ while(arr.length>n){const o=arr.pop();o.e.style.opacity=0;setTimeout(()=>o.e.remove(),600)}}
+const freeSet=(c,w)=>{adjust(fc,c,"#5be08a",5);adjust(fw,w,"#9ad8ff",3.5)};
+function flips(){const want=Math.round(target*N),bl=ions.filter(o=>o.b),pk=ions.filter(o=>!o.b),pick=a=>a[Math.floor(Math.random()*a.length)];
+ if(bl.length<want&&pk.length){setIon(pick(pk),1);bf=Math.min(bf+.9,3)}
+ else if(bl.length>want&&bl.length){setIon(pick(bl),0);bb=Math.min(bb+.9,3)}
+ else if(Math.random()<.5&&bl.length&&pk.length){setIon(pick(pk),1);setIon(pick(bl),0);bf+=.3;bb+=.3}
+ bf*=.93;bb*=.93;const n=ions.filter(o=>o.b).length;$("#cnt").textContent="pink "+(N-n)+"  ·  blue "+n}
+function frame(t){
+ if(!still){[...ions,...fc,...fw].forEach(o=>{o.x+=o.vx;o.y+=o.vy;const dx=o.x-CX,dy=o.y-CY,d=Math.hypot(dx,dy),m=R-o.r;if(d>m){const nx=dx/d,ny=dy/d,p=o.vx*nx+o.vy*ny;o.vx-=2*p*nx;o.vy-=2*p*ny;o.x=CX+nx*m;o.y=CY+ny*m}});
+  if(t-lastTick>150){lastTick=t;flips()}}
+ [...ions,...fc,...fw].forEach(o=>{const s=o.pop?1+o.pop*.7:1;if(o.pop)o.pop*=.9;(o.g||o.e).setAttribute("transform",`translate(${o.x.toFixed(1)},${o.y.toFixed(1)}) scale(${s.toFixed(2)})`)});
+ const n=ions.filter(o=>o.b).length/N;cur+=(n-cur)*.05;$("#liq").setAttribute("fill",mixc(cur));
+ $("#af").setAttribute("stroke-width",(2+3*(1+bf)).toFixed(1));$("#ab").setAttribute("stroke-width",(2+3*(1+bb)).toFixed(1));
+ requestAnimationFrame(frame)}
+/* ---------- scenes ---------- */
+let spd=1,T=[],playing=false,cur_i=0,mute=false,adv=null;
+const later=(f,ms)=>T.push(setTimeout(f,ms/spd)),stop=()=>{T.forEach(clearTimeout);T=[];clearTimeout(adv)};
+const msg=t=>$("#msg").textContent=t;
+function bath(k){const b=$("#bath");b.setAttribute("fill",k=="hot"?"#ffb27a":k=="ice"?"#bfe6ff":"#cfe9ff");$("#ice").setAttribute("display",k=="ice"?"":"none");$("#steam").setAttribute("display",k=="hot"?"":"none");
+ $("#bl").textContent=k=="hot"?"hot water bath (about 80 °C)":k=="ice"?"ice bath (0 °C)":"room temperature (about 25 °C)"}
+function dropper(kind){const d=$("#dr");d.style.opacity=kind?1:0;if(kind){d.querySelectorAll(".dp").forEach(c=>c.setAttribute("fill",kind=="HCl"?"#f5e27a":"#9ad8ff"));$("#drl").textContent=kind=="HCl"?"concentrated HCl (adds Cl⁻)":"water (H₂O)"}}
+function base(m){target=.5;bath("room");dropper(0);$("#liq").setAttribute("y",190);freeSet(6,6);msg(m||"purple = a mixture of pink and blue ions")}
+const STEPS=[
+{t:"A reversible reaction in colour",x:"Cobalt chloride solution holds two coloured ions. Pink cobalt water ions react with chloride ions to make blue cobalt chloride ions, and the change can also go backwards. With both present the solution looks purple.",k:"Reversible: the products can react to form the reactants again.",a(){base()}},
+{t:"Dynamic equilibrium",x:"Look inside the solution. The ions keep changing between pink and blue. The forward and reverse reactions happen at the same rate, so the colour stays purple and the amounts do not change. Nothing has stopped. That is why it is called dynamic.",k:"Forward rate = reverse rate, so concentrations stay constant (in a closed system).",a(){base("Both arrows are equal: forward rate = reverse rate")}},
+{t:"Heat it up",x:"Place the tube in hot water. The forward reaction takes in heat, so it is endothermic. Raising the temperature favours the endothermic direction, so the equilibrium shifts right and the solution turns blue.",k:"Higher temperature favours the endothermic reaction: shifts right, more blue.",a(){base();later(()=>{bath("hot");msg("Heat added: the endothermic forward reaction is favoured")},1500);later(()=>target=.88,3200)}},
+{t:"Cool it down",x:"Now place the tube in ice water. Cooling favours the exothermic reverse reaction, which gives out heat. The equilibrium shifts left and the solution turns pink.",k:"Lower temperature favours the exothermic reaction: shifts left, more pink.",a(){base();later(()=>{bath("ice");msg("Cooled: the exothermic reverse reaction is favoured")},1500);later(()=>target=.1,3200)}},
+{t:"Add chloride ions",x:"Add concentrated hydrochloric acid. This adds chloride ions, which are a reactant. The system opposes the change by using them up, so the equilibrium shifts right and the solution turns blue.",k:"More reactant: the equilibrium shifts right, towards the products.",a(){base();later(()=>{dropper("HCl");msg("More Cl⁻ added")},1500);later(()=>{freeSet(16,6);target=.88},2800);later(()=>dropper(0),4600)}},
+{t:"Add water",x:"Now add water. It dilutes the chloride ions, and water is also a product. The system opposes this by making more chloride ions, so the equilibrium shifts left and the solution turns pink.",k:"Dilution lowers the Cl⁻ concentration: the equilibrium shifts left, more pink.",a(){base();later(()=>{dropper("H2O");msg("Water added: Cl⁻ is diluted")},1500);later(()=>{$("#liq").setAttribute("y",165);freeSet(3,18);target=.1},2800);later(()=>dropper(0),4600)}},
+{t:"Summary: Le Chatelier’s principle",x:"If a change is made to a system at equilibrium, the position shifts to oppose that change. Heat and extra chloride give blue. Cold and extra water give pink. A catalyst would not change the colour at all. It only helps the system reach equilibrium sooner.",k:"Catalyst: no change in the position of equilibrium; equilibrium is reached faster.",a(){base("Purple again: the system settles at a new balance every time")}}];
+function show(i){stop();cur_i=Math.max(0,Math.min(STEPS.length-1,i));const s=STEPS[cur_i];
+ $("#sub").innerHTML="<b>"+(cur_i+1)+". "+s.t+"</b><br>"+s.x+'<div class="take">Exam wording: '+s.k+"</div>";
+ $("#prog").style.width=((cur_i+1)/STEPS.length*100)+"%";$("#cn").textContent="Step "+(cur_i+1)+" of "+STEPS.length;s.a();speak(s.x);
+ if(playing&&cur_i<STEPS.length-1)adv=setTimeout(()=>show(cur_i+1),Math.max(9000,s.x.length*68)/spd);else if(cur_i==STEPS.length-1)playing=false}
+function speak(t){if(mute||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=spd;u.lang="en-GB";speechSynthesis.speak(u)}catch(e){}}
+$("#bPlay").onclick=()=>{playing=true;still=false;show(cur_i)};
+$("#bPause").onclick=()=>{playing=false;stop();still=matchMedia("(prefers-reduced-motion:reduce)").matches;try{speechSynthesis.cancel()}catch(e){}};
+$("#bRe").onclick=()=>{playing=true;still=false;show(0)};
+$("#bNext").onclick=()=>show(cur_i+1);$("#bPrev").onclick=()=>show(cur_i-1);
+$("#spd").oninput=e=>spd=+e.target.value;
+$("#bMute").onclick=e=>{mute=!mute;e.target.textContent=mute?"🔇 Unmute":"🔊 Mute";if(mute)try{speechSynthesis.cancel()}catch(x){}};
+$("#nm").oninput=e=>document.querySelectorAll(".nmv").forEach(n=>n.textContent=e.target.value||"…");
+$("#mL").onclick=()=>{document.body.classList.remove("ws");$("#mL").classList.add("on");$("#mW").classList.remove("on")};
+$("#mW").onclick=()=>{document.body.classList.add("ws");$("#mW").classList.add("on");$("#mL").classList.remove("on");playing=false;stop();try{speechSynthesis.cancel()}catch(e){}};
+/* ---------- worksheet ---------- */
+const TB=[["The test tube is placed in a hot water bath","Right (endothermic direction)","Blue"],["The test tube is placed in an ice bath","Left (exothermic direction)","Pink"],["Concentrated HCl is added (more Cl⁻)","Right (uses up Cl⁻)","Blue"],["Water is added","Left (Cl⁻ is diluted; water is a product)","Pink"],["Silver nitrate is added (Ag⁺ removes Cl⁻ as AgCl)","Left (Cl⁻ removed)","Pink"],["A catalyst is added","No shift (both rates rise equally)","Stays purple; equilibrium is reached sooner"]];
+const MC=[["Which change makes the cobalt chloride solution bluer?",["Adding water","Cooling","Heating","Adding silver nitrate"],2,"Heating favours the endothermic forward reaction, which makes the blue ion."],["The symbol ⇌ shows that a reaction is:",["complete","reversible","exothermic","very slow"],1,"⇌ means the products can react to form the reactants again."],["At dynamic equilibrium:",["all reactions have stopped","forward rate = reverse rate","the pink and blue amounts are always equal","only the forward reaction happens"],1,"Both reactions continue at the same rate, so amounts stay constant (not necessarily equal)."],["A catalyst is added to the purple mixture. The colour:",["turns blue","turns pink","stays the same","turns colourless"],2,"A catalyst does not change the position of equilibrium."]];
+const SQ=[[2,"The forward reaction is endothermic. Explain why the solution turns blue when it is heated.","Higher temperature favours the endothermic reaction; the equilibrium shifts right, so more blue [CoCl₄]²⁻ forms."],[2,"Explain why adding concentrated hydrochloric acid turns the solution blue.","It increases the concentration of Cl⁻ (a reactant); the equilibrium shifts right to use it up, so more blue ions form."],[2,"Water is added until the solution turns pink. Explain why.","Dilution lowers the Cl⁻ concentration (water is also a product); the equilibrium shifts left, so more pink ions form."],[3,"2CrO₄²⁻ (yellow) + 2H⁺ ⇌ Cr₂O₇²⁻ (orange) + H₂O. (a) Dilute acid is added. State and explain the colour change. (b) Alkali is added instead. State the colour change.","(a) Turns orange: more H⁺ shifts the equilibrium right. (b) Turns yellow: OH⁻ removes H⁺, so the equilibrium shifts left."],[3,"2NO₂(g, brown) ⇌ N₂O₄(g, colourless), ΔH = −57 kJ/mol. (a) The pressure is increased. State and explain the colour change. (b) The mixture is heated. State the colour change.","(a) Paler: 2 gas molecules on the left, 1 on the right, so higher pressure shifts right to fewer molecules. (b) Darker brown: heating favours the endothermic reverse reaction."],[2,"Explain what is meant by dynamic equilibrium in the cobalt chloride solution.","Pink and blue ions keep changing into each other, forward and reverse reactions at equal rates, so the colour and concentrations stay constant."]];
+$("#ws").innerHTML=`<h2>Equilibrium worksheet: the cobalt chloride colour change</h2><p>Name: ________________ Class: ______ Date: ______ &nbsp; <b>Total: 30 marks</b></p>
+<p><b>[Co(H₂O)₆]²⁺ (pink) + 4Cl⁻ ⇌ [CoCl₄]²⁻ (blue) + 6H₂O &nbsp; The forward reaction is endothermic.</b></p>
+<button class="noprint" onclick="document.body.classList.toggle('showsol')">Show / hide solutions</button>
+<h2>A. Predict the shift and colour <span class="mk">(12 marks)</span></h2><table><tr><th>Change</th><th>Shift (left / right)</th><th>Colour</th></tr>${TB.map(r=>`<tr><td>${r[0]}</td><td class="sol">${r[1]}</td><td class="sol">${r[2]}</td></tr>`).join("")}</table>
+<h2>B. Multiple choice <span class="mk">(4 marks)</span></h2>${MC.map((m,i)=>`<div class="q"><b>${i+1}.</b> ${m[0]}<br>${m[1].map((o,j)=>"ABCD"[j]+". "+o).join(" &nbsp; ")}<div class="sol"><b>Answer ${"ABCD"[m[2]]}.</b> ${m[3]}</div></div>`).join("")}
+<h2>C. Written questions <span class="mk">(14 marks)</span></h2>${SQ.map((q,i)=>`<div class="q"><b>${i+1}.</b> ${q[1]} <span class="mk">[${q[0]}]</span><div style="height:${q[0]*22}px"></div><div class="sol">${q[2]}</div></div>`).join("")}`;
+requestAnimationFrame(frame);show(0);
+</script></body></html>
